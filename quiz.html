@@ -1,0 +1,55 @@
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fafafa; padding: 20px; }
+        .quiz-container { max-width: 600px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .question { margin-bottom: 15px; font-weight: bold; }
+        .options { margin-bottom: 20px; }
+        button { padding: 10px 20px; background: #8e44ad; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        #resultado { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h2>Quiz Geek</h2>
+        
+        <div class="question">1. Qual é a verdadeira identidade do Batman?</div>
+        <div class="options">
+            <input type="radio" name="q1" value="errado"> Clark Kent<br>
+            <input type="radio" name="q1" value="certo"> Bruce Wayne<br>
+        </div>
+
+        <div class="question">2. O anel principal de "O Senhor dos Anéis" foi forjado em:</div>
+        <div class="options">
+            <input type="radio" name="q2" value="certo"> Montanha da Perdição<br>
+            <input type="radio" name="q2" value="errado"> Valfenda<br>
+        </div>
+
+        <div class="question">3. Qual empresa desenvolveu o jogo Mario Bros?</div>
+        <div class="options">
+            <input type="radio" name="q3" value="errado"> Sega<br>
+            <input type="radio" name="q3" value="certo"> Nintendo<br>
+        </div>
+
+        <button onclick="verificarRespostas()">Ver Resultado</button>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function verificarRespostas() {
+            let score = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+
+            if (q1 && q1.value === "certo") score++;
+            if (q2 && q2.value === "certo") score++;
+            if (q3 && q3.value === "certo") score++;
+
+            const resDiv = document.getElementById("resultado");
+            resDiv.innerText = `Você acertou ${score} de 3 perguntas!`;
+            resDiv.style.color = score === 3 ? "green" : (score === 0 ? "red" : "orange");
+        }
+    </script>
+</body>
+</html>

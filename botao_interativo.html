@@ -1,0 +1,41 @@
+<html>
+<head>
+    <style>
+        body {
+            transition: background-color 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #333;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        button:hover { background-color: #555; }
+        #mensagem { margin-top: 20px; font-size: 24px; font-weight: bold; color: white; }
+    </style>
+</head>
+<body>
+
+    <button id="btnJedi" onclick="ativarJedi()">Ativar Modo Jedi</button>
+    <div id="mensagem"></div>
+
+    <script>
+        function ativarJedi() {
+            document.body.style.backgroundColor = "#2e86de";
+            document.getElementById("btnJedi").innerText = "Modo Jedi Ativado!";
+            document.getElementById("mensagem").innerText = "A Força está com você.";
+        }
+    </script>
+</body>
+</html>
